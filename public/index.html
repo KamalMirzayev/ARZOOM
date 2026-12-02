@@ -13,11 +13,11 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#F7F6F2">
+<meta name="theme-color" content="#0C0F15">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 <script>try{if(localStorage.getItem("arzoom-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <style>
 /* Layout: showroom. Dark-first stage, hairline-framed form on the left, a "membership card" for the application on the right that reflects the chosen car. */
@@ -318,6 +318,76 @@ nav.tabs{box-shadow:0 1px 2px rgb(14 20 48 / .04),0 10px 24px -16px rgb(14 20 48
 .card .btn{background:linear-gradient(180deg,#FFFFFF,#EEF1FF);color:#22348F;box-shadow:0 8px 18px -10px rgb(0 0 0 / .5)}
 .motto{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-serif,Georgia,serif);font-style:italic;font-weight:500;font-size:clamp(17px,1.6vw,21px);color:var(--ink);letter-spacing:0}
 .motto::before{content:"";width:22px;height:1px;background:linear-gradient(90deg,var(--gold-a,#A9824A),var(--gold-a2,#C9A66B))}
+
+/* ---------- corporate layer (matches arzoomavto.az): near-black top band, white panels, square edges, Montserrat/Inter ---------- */
+:root{--f-display:"Montserrat",system-ui,sans-serif;--f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--f-serif:var(--f-display);--r:4px;
+  --band:#0C0F15;--band-line:rgb(255 255 255 / .12);--band-muted:#A3AAB8;--card:#10141C;--card-2:#26369A;--card-accent:#9FB2FF;--card-line:rgb(255 255 255 / .12);--card-muted:#A3AAB8}
+:root:not([data-theme="dark"]){
+  --bg:#F3F4F6; --surface:#FFFFFF; --raised:#F8F9FA; --ink:#0C0F15; --muted:#5B6270; --line:#E3E5EA; --line-2:#CDD1D9;
+  --gold:#3F5FF2; --gold-2:#2E4BD6; --gold-soft:rgb(63 95 242 / .07); --red:#D71F29;
+  --shadow:0 0 0 1px rgb(12 15 21 / .02),0 24px 50px -32px rgb(12 15 21 / .3)}
+:root[data-theme="dark"]{
+  --bg:#0C0F15; --bg-glow:#0C0F15; --surface:#141821; --raised:#1A1F2A; --ink:#F2F4F7; --muted:#A3AAB8; --line:#262C38; --line-2:#343B49;
+  --gold:#7C93FF; --gold-2:#5C76F0; --gold-soft:rgb(124 147 255 / .12); --band:#07090D;
+  --shadow:0 24px 50px -30px rgb(0 0 0 / .7)}
+body,:root:not([data-theme="dark"]) body{background:var(--bg);background-image:none}
+::selection{background:rgb(63 95 242 / .2)}
+h1,h2,h3{font-family:var(--f-display);font-weight:800;letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:var(--f-display);font-size:11.5px;font-weight:700;letter-spacing:.18em!important;color:var(--gold)!important}
+.eyebrow::before{content:"";width:24px;height:2px;background:var(--red);flex:none}
+.card .eyebrow{color:var(--card-accent)!important}
+.card .eyebrow::before{display:none}
+
+/* dark band behind the header and the page title, edge to edge */
+header.top,.hero{background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}
+header.top{clip-path:inset(-100vmax -100vmax 0 -100vmax);border-bottom:1px solid var(--band-line);margin-bottom:0;color:#fff}
+.logoplate{border-radius:4px;box-shadow:none}
+.brand .sub{color:var(--band-muted);border-left-color:var(--band-line);font-family:var(--f-display);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+nav.tabs{background:transparent;border:1px solid var(--band-line);border-radius:4px;box-shadow:none}
+nav.tabs button{border-radius:2px;color:var(--band-muted);font-family:var(--f-display);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:10px 18px}
+nav.tabs button:hover{color:#fff}
+nav.tabs button[aria-selected="true"]{background:#fff;color:#0C0F15}
+.themebtn{border-radius:4px;background:transparent;border-color:var(--band-line);color:var(--band-muted);box-shadow:none}
+.themebtn:hover{color:#fff}
+.hero{color:#fff;max-width:none;padding:40px 0 96px;margin-bottom:0}
+.hero>*{max-width:760px}
+.hero::after{display:none}
+.hero h1{font-family:var(--f-display);font-weight:800;letter-spacing:-.02em;line-height:1.08;font-size:clamp(30px,4.2vw,54px);font-variation-settings:normal}
+.hero h1 em{font-style:normal;color:#9FB2FF}
+.hero p{color:rgb(255 255 255 / .72)}
+.hero .eyebrow{color:#fff!important}
+.motto{font-family:var(--f-display);font-style:normal;font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgb(255 255 255 / .8);margin-top:6px}
+.motto::before{width:24px;height:2px;background:var(--red)}
+/* content rises over the band, like the corporate site's quick-links row */
+.hero+*{position:relative;margin-top:-56px}
+
+/* surfaces */
+.panel{border-radius:4px!important;border-color:var(--line)}
+.card{border-radius:4px!important;background:linear-gradient(155deg,var(--card-2) 0%,var(--card) 58%)!important;box-shadow:0 30px 60px -30px rgb(12 15 21 / .6)!important}
+.card::before{background:linear-gradient(140deg,rgb(255 255 255 / .18),transparent 40%,transparent 70%,var(--red))}
+.inp,.note,.opt,.brandtile,.model,.trim,.consent,.tablewrap,.waiting,.info-req,.empty-models,.otp input{border-radius:4px}
+.check input{border-radius:2px}
+.steps li::before{border-radius:0;height:3px}
+.steps li.cur::before,.steps li.done::before{background:var(--gold)}
+.steps b{font-family:var(--f-display);font-weight:800}
+.status{border-radius:2px;font-family:var(--f-display);letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.chips button{border-radius:2px}
+.brandtile .wm{font-family:var(--f-display);letter-spacing:.14em}
+.find{background:var(--surface);border-color:var(--line);border-top:3px solid var(--gold)}
+
+/* buttons: flat, square, uppercase */
+.btn{border-radius:4px;background:var(--gold);box-shadow:none;font-family:var(--f-display);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:15px 22px}
+.btn:hover:not(:disabled){background:var(--gold-2);transform:none;box-shadow:none;filter:none}
+.btn.sm{padding:9px 14px;font-size:11.5px;border-radius:4px}
+.btn.ghost{background:transparent;box-shadow:none;border:1px solid var(--line-2);color:var(--ink)}
+.btn.ghost:hover:not(:disabled){background:var(--raised);border-color:var(--ink);box-shadow:none}
+.btn.danger{background:#D71F29;box-shadow:none}
+.card .btn{background:#fff;color:#0C0F15;box-shadow:none}
+.card .btn:hover:not(:disabled){background:#E9EBEF}
+.card .btn.ghost{background:transparent;color:#fff;border-color:rgb(255 255 255 / .3)}
+.sheet,.sheet-x{border-radius:4px}
+footer{text-align:left}
+@media (max-width:640px){.hero{padding:28px 0 84px}.brand .sub{display:none}}
 </style>
 </head>
 <body>

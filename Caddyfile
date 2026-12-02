@@ -129,8 +129,8 @@
 	}
 }
 
-# Group Motors Free Stock portalı (/opt/freestock, ayrıca docker compose layihəsi). Portal öz nginx-i ilə
-# hostun 9443 portundadır; Caddy ona robocall kimi host.docker.internal ünvanı ilə çatır, şəbəkələr ortaq deyil.
+# Group Motors Free Stock portalı (/opt/freestock, ayrıca docker compose layihəsi). Onun web konteyneri bu
+# layihənin "web" şəbəkəsinə "freestock-web" adı ilə qoşulub (freestock-un docker-compose.override.yml-i).
 # Admin IP siyahısını portalın özü yoxlayır; ziyarətçi IP-si X-Forwarded-For ilə ötürülür.
 {$FREESTOCK_ADDRESS:diler.groupmotors.az} {
 	encode zstd gzip
@@ -148,10 +148,10 @@
 	request_body {
 		max_size 12MB
 	}
-	reverse_proxy https://host.docker.internal:9443 {
+	reverse_proxy https://freestock-web:443 {
 		header_up Host {host}
 		transport http {
-			# Portalın sertifikatı özü-imzalıdır və yalnız serverin içində istifadə olunur.
+			# Portalın daxili sertifikatı özü-imzalıdır; trafik yalnız serverin içindəki Docker şəbəkəsindədir.
 			tls_insecure_skip_verify
 			tls_server_name diler.groupmotors.az
 		}

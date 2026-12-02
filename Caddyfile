@@ -128,3 +128,32 @@
 		reverse_proxy host.docker.internal:3001
 	}
 }
+
+# Group Motors Free Stock portalı (/opt/freestock, ayrıca docker compose layihəsi). Onun web konteyneri bu
+# layihənin "web" şəbəkəsinə "freestock-web" adı ilə qoşulub (freestock-un docker-compose.override.yml-i).
+# Admin IP siyahısını portalın özü yoxlayır; ziyarətçi IP-si X-Forwarded-For ilə ötürülür.
+{$FREESTOCK_ADDRESS:diler.groupmotors.az} {
+	encode zstd gzip
+	log {
+		output stdout
+		format filter {
+			wrap console
+			fields {
+				request>headers>Authorization delete
+				request>headers>Cookie delete
+				resp_headers>Set-Cookie delete
+			}
+		}
+	}
+	request_body {
+		max_size 12MB
+	}
+	reverse_proxy https://freestock-web:443 {
+		header_up Host {host}
+		transport http {
+			# Portalın daxili sertifikatı özü-imzalıdır; trafik yalnız serverin içindəki Docker şəbəkəsindədir.
+			tls_insecure_skip_verify
+			tls_server_name diler.groupmotors.az
+		}
+	}
+}

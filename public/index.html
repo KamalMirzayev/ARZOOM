@@ -599,8 +599,22 @@ function applyStock(brands){
   // Brands in the partner base show its models and prices; the other brands keep the full catalogue, without prices.
   if(STOCKED.size){
     if(model&&!curModel()){model=null;trim=null}
+    preselectCar();
     renderBrands();renderModels();renderSide()}
 }
+// A link from a dealer portal (Group Motors Free Stock) names the car: ?brand=Toyota&model=RAV4&trim=Prestige.
+// The car is picked for the customer when this site sells that brand and model; otherwise nothing changes.
+const CAR_ASK=(()=>{const u=new URLSearchParams(location.search),c=v=>(v||"").trim().slice(0,80);return {brand:c(u.get("brand")),model:c(u.get("model")),trim:c(u.get("trim"))}})();
+function preselectCar(){
+  if(!CAR_ASK.brand||!CAR_ASK.model)return;
+  const b=Object.keys(CATALOG).find(x=>x.toLowerCase()===CAR_ASK.brand.toLowerCase());if(!b)return;
+  const want=normModel(CAR_ASK.model);
+  const m=CATALOG[b].find(x=>normModel(x[0])===want)||CATALOG[b].find(x=>want.startsWith(normModel(x[0]))||normModel(x[0]).startsWith(want));
+  if(!m)return;
+  brand=b;model=m[0];filter="all";q="";
+  const t=m[4]&&(m[4].find(x=>normModel(x.name)===normModel(CAR_ASK.trim))||(m[4].length===1?m[4][0]:null));trim=t?t.name:null;
+}
+preselectCar();
 const curTrim=()=>{const m=curModel();return m&&m[4]&&trim?m[4].find(t=>t.name===trim):null};
 const INC=[
   {k:"work",t:"Rəsmi iş yeri",h:"Əmək müqaviləsi ilə işləyirəm",d:"Əmək haqqı arayışı və ya bank çıxarışı",req:true},

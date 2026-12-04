@@ -37,6 +37,7 @@ services:
       SOFTLINE_USER: ${SOFTLINE_USER:-}
       SOFTLINE_KEY: ${SOFTLINE_KEY:-}
       SOFTLINE_SENDER: ${SOFTLINE_SENDER:-Arzoomavto}
+      SOFTLINE_URL: ${SOFTLINE_URL:-}
       SMS_URL: ${SMS_URL:-}
       SMS_METHOD: ${SMS_METHOD:-GET}
       SMS_BODY: ${SMS_BODY:-}
